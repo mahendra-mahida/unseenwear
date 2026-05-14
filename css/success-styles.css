@@ -1,0 +1,478 @@
+/* Order Success Page Styles */
+.bw-success-page {
+    padding: 20px 0;
+}
+
+.success-container {
+    padding: 32px;
+    border-radius: 18px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.success-container.is-animated {
+    animation: successCardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes successCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ====== Success Badge ====== */
+.success-badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    border-radius: 50%;
+    font-size: 3rem;
+    color: #28a745;
+}
+
+.success-badge i {
+    animation: scaleIn 0.6s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ====== Success Title & Subtitle ====== */
+.success-title {
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: #28a745;
+    margin-bottom: 8px;
+}
+
+.success-subtitle {
+    font-size: 1rem;
+    color: #6e6e73;
+    max-width: 600px;
+    margin: 0 auto 24px;
+}
+
+.success-subtitle strong {
+    color: #1f1f1f;
+    font-weight: 700;
+}
+
+/* ====== Section Title ====== */
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f1f1f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.section-title i {
+    color: inherit;
+    font-size: 1.2rem;
+}
+
+/* ====== Details Grid ====== */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    background: #f9f9f9;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6e6e73;
+    text-transform: capitalize;
+}
+
+.detail-value {
+    font-size: 0.95rem;
+    color: #1f1f1f;
+    font-weight: 500;
+}
+
+.amount-highlight {
+    font-size: 1.3rem !important;
+    color: #28a745 !important;
+    font-weight: 700 !important;
+}
+
+/* ====== Items Container ====== */
+.items-container {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.item-row:last-child {
+    border-bottom: none;
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.item-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+.item-qty {
+    font-size: 0.85rem;
+    color: #6e6e73;
+}
+
+.item-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    min-width: 100px;
+}
+
+.unit-price {
+    font-size: 0.9rem;
+    color: #6e6e73;
+}
+
+.subtotal {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #28a745;
+}
+
+/* ====== Action Buttons ====== */
+.success-actions {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.success-payment {
+    margin-top: 18px;
+}
+
+.payment-grid {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    background: #f9f9f9;
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+}
+
+.payment-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.payment-meta-label {
+    color: #6e6e73;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.payment-meta-value {
+    color: #1f1f1f;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+.payment-id {
+    max-width: 58%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.payment-status-pill {
+    background: rgba(40, 167, 69, 0.12);
+    color: #1f7a34;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.bw-btn i {
+    margin-right: 6px;
+}
+
+/* ====== Mobile Responsive ====== */
+@media (max-width: 768px) {
+    .bw-success-page {
+        padding: 16px 0;
+    }
+
+    .success-container {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .success-badge {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 16px;
+        font-size: 2.5rem;
+    }
+
+    .success-title {
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+    }
+
+    .success-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 18px;
+    }
+
+    .section-title {
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+    }
+
+    .details-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .detail-label {
+        font-size: 0.8rem;
+    }
+
+    .detail-value {
+        font-size: 0.9rem;
+    }
+
+    .item-row {
+        padding: 10px 0;
+    }
+
+    .item-name {
+        font-size: 0.9rem;
+    }
+
+    .item-qty {
+        font-size: 0.8rem;
+    }
+
+    .subtotal {
+        font-size: 0.95rem;
+    }
+
+    .success-actions {
+        margin-top: 20px;
+        padding-top: 16px;
+    }
+
+    .payment-meta-row {
+        align-items: flex-start;
+    }
+
+    .payment-id {
+        max-width: 62%;
+    }
+
+    .bw-btn {
+        min-height: 42px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .success-container {
+        padding: 16px;
+    }
+
+    .success-badge {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .success-title {
+        font-size: 1.4rem;
+    }
+
+    .success-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .item-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .item-price {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .item-price span {
+        flex: 1;
+    }
+
+    .payment-grid {
+        padding: 12px;
+    }
+
+    .payment-meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .payment-meta-value,
+    .payment-id {
+        max-width: 100%;
+        width: 100%;
+        text-align: left;
+        white-space: normal;
+        word-break: break-word;
+    }
+}
+
+/* ====== Dark Theme ====== */
+[data-theme='dark'] .success-container {
+    background: #1b1b1b;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='dark'] .success-badge {
+    background: linear-gradient(135deg, #1e5631, #2d7a3a);
+    color: #81dba4;
+}
+
+[data-theme='dark'] .success-title {
+    color: #81dba4;
+}
+
+[data-theme='dark'] .success-subtitle {
+    color: #b8b8b8;
+}
+
+[data-theme='dark'] .success-subtitle strong {
+    color: #f2f2f2;
+}
+
+[data-theme='dark'] .section-title {
+    color: #f2f2f2;
+}
+
+[data-theme='dark'] .details-grid {
+    background: #2a2a2a;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .detail-label {
+    color: #888888;
+}
+
+[data-theme='dark'] .detail-value {
+    color: #f2f2f2;
+}
+
+[data-theme='dark'] .amount-highlight {
+    color: #81dba4 !important;
+}
+
+[data-theme='dark'] .items-container {
+    background: #2a2a2a;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .item-row {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .item-name {
+    color: #f2f2f2;
+}
+
+[data-theme='dark'] .item-qty {
+    color: #888888;
+}
+
+[data-theme='dark'] .unit-price {
+    color: #888888;
+}
+
+[data-theme='dark'] .subtotal {
+    color: #81dba4;
+}
+
+[data-theme='dark'] .success-actions {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .payment-grid {
+    background: #2a2a2a;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .payment-meta-label {
+    color: #a0a0a5;
+}
+
+[data-theme='dark'] .payment-meta-value {
+    color: #f2f2f2;
+}
+
+[data-theme='dark'] .payment-status-pill {
+    background: rgba(129, 219, 164, 0.14);
+    color: #81dba4;
+}

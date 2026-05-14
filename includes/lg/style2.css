@@ -1,0 +1,136 @@
+/* _____________cart-view.php page css____________ */
+
+.shopping-cart-h {
+    font-size: xx-large;
+}
+
+.table-responsive {
+    border: none;
+    border-radius: 8 px;
+}
+
+/* _______________Checkout.php Page Styles______________- */
+
+.checkout-wrapper {
+    width: auto;
+    height: 550px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2.page-title {
+    font-weight: 600;
+    color: #343a40;
+}
+
+h4.section-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #495057;
+    border-bottom: 2px solid #dee2e6;
+    padding-bottom: 8px;
+}
+
+.form-control {
+    width: 400px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.form-control:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #198754;
+}
+
+.table thead th {
+    color: #fff !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 14px;
+}
+
+.table tbody td {
+    vertical-align: middle;
+}
+
+.btn-success {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.btn-success:hover {
+    background: #157347;
+}
+
+/* Product name styling with ellipsis */
+td.product-name {
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+input[type="submit"] {
+    padding:10px 20px; background:#007bff; color:white; border:none; border-radius:5px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: auto;
+    width: 100%;
+    font-family: system-ui;
+    font-weight: 600;
+}
+
+input[type="submit"]:focus{
+    background: #007bff82;
+
+}
+
+/* billing form */
+.input-container {
+    display: flex;
+    width: 80%;
+    margin-bottom: 15px;
+}
+
+.icon {
+    padding: 15px;
+    background: transparent;
+    color: #555;
+    background-color: #f1f1f1;
+    min-width: 50px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px 0px 0px 8px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 10px;
+    height: 50px;
+    outline: none;
+    border: none;
+    font-size: 15px;
+    background-color: #ffffff;
+    border-radius: 0px 8px 8px 0px;
+}
+
+.input-field:focus {
+    color: #2B547E;
+}

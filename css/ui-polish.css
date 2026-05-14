@@ -1,0 +1,882 @@
+/* ============================================
+   UI POLISH & MOBILE EXPERIENCE ENHANCEMENTS
+   ============================================ */
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   BUTTON & INTERACTIVE REFINEMENTS
+   ============================================ */
+
+.bw-btn,
+button,
+.btn,
+.icon-button,
+.wishlist-btn,
+input[type='submit'],
+input[type='button'] {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  box-sizing: border-box;
+}
+
+.bw-btn:active,
+button:active,
+.btn:active {
+  transform: scale(0.97);
+}
+
+.bw-btn:disabled,
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   FORM ENHANCEMENTS
+   ============================================ */
+
+input,
+textarea,
+select,
+.form-control,
+.bw-form-input {
+  transition: opacity 0.2s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Remove default search button styling */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Better select styling */
+select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+  padding-right: 40px;
+}
+
+/* ============================================
+   PRODUCT CARD OPTIMIZATIONS
+   ============================================ */
+
+.bw-product-card {
+  animation: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bw-product-card .box-img img {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bw-product-card:active .box-img img {
+  transform: scale(1.02);
+}
+
+/* Prevent image distortion on mobile */
+.bw-product-card .box-img,
+.category-img,
+img.img-fluid {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================================
+   WISHLIST BUTTON REFINEMENTS
+   ============================================ */
+
+.wishlist-btn {
+  animation: none;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.wishlist-btn.is-active {
+  animation: none;
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* ============================================
+   CARD HOVER & INTERACTION EFFECTS
+   ============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .bw-product-card,
+  .category-card,
+  .bw-category-card {
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .bw-product-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .category-card:hover,
+  .bw-category-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .bw-product-card:hover .box-img img {
+    transform: scale(1.08);
+  }
+}
+
+/* Touch device specific */
+@media (hover: none) and (pointer: coarse) {
+  .bw-product-card:active,
+  .category-card:active,
+  .bw-category-card:active {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+
+  .bw-product-card:active {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* ============================================
+   SPACING & PADDING CONSISTENCY
+   ============================================ */
+
+.curve-container {
+  padding: 16px 0;
+  margin: 12px auto;
+}
+
+.container {
+  padding: 0 12px;
+}
+
+/* Ensure consistent gutters */
+.row {
+  --bs-gutter-x: 12px;
+  --bs-gutter-y: 12px;
+}
+
+/* ============================================
+   TEXT & TYPOGRAPHY REFINEMENTS
+   ============================================ */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent text selection on interactive elements */
+.bw-btn,
+.category-pill,
+.wishlist-btn,
+button,
+.icon-button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Better line breaks for long words */
+h1, h2, h3, h4, h5, h6,
+.product-title,
+.category-title {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ============================================
+   SCROLL ENHANCEMENTS
+   ============================================ */
+
+.category-slider,
+.category-pills,
+.mobile-brands {
+  scroll-behavior: smooth;
+  overflow-x: auto;
+}
+
+.category-slider::-webkit-scrollbar,
+.category-pills::-webkit-scrollbar,
+.mobile-brands::-webkit-scrollbar {
+  height: 4px;
+}
+
+.category-slider::-webkit-scrollbar-track,
+.category-pills::-webkit-scrollbar-track,
+.mobile-brands::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.category-slider::-webkit-scrollbar-thumb,
+.category-pills::-webkit-scrollbar-thumb,
+.mobile-brands::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+}
+
+/* ============================================
+   FOCUS STATES FOR ACCESSIBILITY
+   ============================================ */
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+.bw-btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Don't show outline for mouse users */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================
+   IMAGE OPTIMIZATION
+   ============================================ */
+
+/* Lazy loading image placeholder */
+img[loading='lazy'] {
+  background: var(--bg-soft);
+  background-image: linear-gradient(90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  img[loading='lazy'] {
+    background: transparent;
+    background-image: none;
+    animation: none;
+  }
+
+  .bw-product-card,
+  .wishlist-btn {
+    animation: none;
+  }
+
+  .category-slider,
+  .category-pills,
+  .mobile-brands {
+    -ms-overflow-style: none;
+  }
+
+  .category-slider::-webkit-scrollbar,
+  .category-pills::-webkit-scrollbar,
+  .mobile-brands::-webkit-scrollbar {
+    display: none;
+    height: 0;
+  }
+
+  .bw-btn,
+  .btn,
+  .icon-button,
+  .category-card,
+  .bw-category-card,
+  .bw-product-card,
+  .wishlist-btn,
+  .category-img img,
+  .box-img img {
+    transition: none !important;
+  }
+}
+
+/* ============================================
+   RESPONSIVE FOOTER
+   ============================================ */
+
+.footer {
+  padding-bottom: max(100px, calc(var(--bottom-nav-height, 0px) + 30px));
+}
+
+/* ============================================
+   PRODUCT DETAIL RELATED SWIPER
+   ============================================ */
+
+.product-detail-related-swiper {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scroll-snap-type: x mandatory;
+}
+
+.product-detail-related-swiper::-webkit-scrollbar {
+  display: none;
+}
+
+.product-detail-related-swiper .products-single {
+  flex: 0 0 min(68vw, 220px);
+  max-width: 220px;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.product-detail-related-swiper .bw-product-content {
+  padding-top: 8px;
+  gap: 6px;
+}
+
+.product-detail-related-swiper .product-title {
+  margin: 0;
+  min-height: 36px;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.product-detail-related-swiper .price {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.product-detail-related-swiper .cart-btn {
+  margin-top: 2px;
+  min-height: 40px;
+  font-size: 0.84rem;
+}
+
+@media (min-width: 768px) {
+  .product-detail-related-swiper .products-single {
+    flex-basis: 200px;
+  }
+}
+
+/* ============================================
+   DEVICE-SPECIFIC OPTIMIZATIONS
+   ============================================ */
+
+/* iPhone notch support */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+/* Use transform instead of top/left for animations */
+.bw-btn,
+button,
+.bw-product-card {
+  will-change: transform;
+}
+
+/* GPU acceleration for smooth scrolling */
+.category-slider,
+.category-pills,
+.mobile-brands {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.contact-map-embed {
+  border: 0;
+  border-radius: 10px;
+}
+
+/* ============================================
+   AUTH FORM ENHANCEMENTS
+   ============================================ */
+
+.bw-auth-card {
+  border-radius: 22px;
+}
+
+.bw-auth-subtitle {
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.bw-auth-card .form-control {
+  min-height: 46px;
+  border-radius: 14px;
+}
+
+.auth-google-btn {
+  min-height: 46px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+.auth-divider {
+  position: relative;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.auth-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--border);
+}
+
+.auth-divider span {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-card);
+  padding: 0 10px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  * {
+    animation: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .mobile-bottom-nav,
+  .bw-header,
+  .sidebar,
+  .icon-button,
+  .wishlist-btn {
+    display: none !important;
+  }
+
+  .footer {
+    padding-bottom: 20px;
+  }
+
+  .bw-product-card {
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================
+   CROSS-PAGE MOBILE SPACING
+   ============================================ */
+
+.bw-about-page .container,
+.bw-contact-page .container {
+  padding-top: 8px;
+  padding-bottom: 10px;
+}
+
+.bw-about-page .about-card {
+  padding: 18px !important;
+}
+
+.bw-about-page .about-card h2 {
+  margin-bottom: 10px;
+}
+
+.bw-about-page .about-card p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.bw-contact-page .contact-form-card,
+.bw-contact-page .contact-info-card {
+  padding: 18px !important;
+}
+
+.bw-contact-page .contact-section-title {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.bw-contact-page .contact-info p {
+  margin-bottom: 10px;
+}
+
+.bw-contact-page .contact-info p:last-child {
+  margin-bottom: 0;
+}
+
+.bw-contact-page .contact-map-wrap {
+  margin-top: 14px;
+}
+
+.bw-about-page .about-hero-grid,
+.bw-about-page .about-values-grid,
+.bw-contact-page .contact-support-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.bw-about-page .about-card-hero,
+.bw-about-page .about-card-side,
+.bw-contact-page .contact-form-card,
+.bw-contact-page .contact-info-card {
+  border-radius: 22px;
+}
+
+.bw-about-page .about-stat-row,
+.bw-contact-page .contact-support-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.bw-about-page .about-stat-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bw-about-page .about-values-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.bw-contact-page .contact-support-grid {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.bw-about-page .about-card,
+.bw-contact-page .contact-form-card,
+.bw-contact-page .contact-info-card {
+  box-shadow: var(--bw-shadow-soft);
+}
+
+.bw-contact-page .contact-intro {
+  margin-bottom: 2px;
+}
+
+.bw-contact-page .contact-info-item,
+.bw-contact-page .contact-support-pill,
+.bw-about-page .about-stat-row div {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--bw-border);
+  background: color-mix(in srgb, var(--bw-card) 92%, var(--bw-surface) 8%);
+}
+
+.bw-contact-page textarea.form-control {
+  min-height: 132px;
+}
+
+@media (max-width: 575.98px) {
+  .bw-about-page .container,
+  .bw-contact-page .container {
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+
+  .bw-page-header {
+    margin-bottom: 12px;
+  }
+
+  .bw-page-title {
+    font-size: clamp(1.2rem, 5.2vw, 1.55rem);
+    line-height: 1.2;
+  }
+
+  .bw-page-subtitle {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .bw-panel {
+    border-radius: 16px !important;
+    padding: 14px !important;
+  }
+
+  .bw-about-page .about-card,
+  .bw-contact-page .contact-form-card,
+  .bw-contact-page .contact-info-card {
+    padding: 14px !important;
+  }
+
+  .bw-about-page .about-stat-row,
+  .bw-about-page .about-values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bw-contact-page .contact-section-title {
+    margin-bottom: 10px;
+    font-size: 1.08rem;
+  }
+
+  .bw-contact-page .bw-form-stack {
+    gap: 10px;
+  }
+
+  .bw-contact-page .contact-map-wrap {
+    margin-top: 12px;
+  }
+
+  .bw-contact-page .contact-map-embed {
+    height: 190px;
+    border-radius: 12px;
+  }
+
+  .bw-contact-page .contact-info-item,
+  .bw-contact-page .contact-support-pill,
+  .bw-about-page .about-stat-row div,
+  .bw-about-page .about-value-card {
+    padding: 12px;
+  }
+
+  .bw-about-page .row,
+  .bw-contact-page .row,
+  .bw-checkout-page .row,
+  .bw-profile-page .row {
+    --bs-gutter-y: 12px;
+  }
+
+  .bw-about-page h2,
+  .bw-contact-page h3,
+  .bw-checkout-page .section-title,
+  .bw-profile-page .profile-meta h2,
+  .bw-page .bw-panel h4 {
+    margin-bottom: 8px;
+    font-size: 1.08rem;
+    line-height: 1.35;
+  }
+
+  .bw-page p,
+  .bw-page li,
+  .bw-about-page .bw-panel p,
+  .bw-contact-page .contact-info p,
+  .bw-profile-page .profile-meta p,
+  .bw-checkout-page .order-item {
+    line-height: 1.55;
+  }
+
+  .bw-auth-wrap {
+    min-height: 0;
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
+
+  .bw-auth-card {
+    padding: 14px;
+  }
+
+  .bw-checkout-page .checkout-actions .col-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .bw-checkout-page .checkout-actions .bw-btn {
+    min-height: 44px;
+  }
+
+  .product-detail.row.bw-panel {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .product-detail .col-md-6,
+  .product-detail .col-12 {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .bw-page .bw-panel {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ============================================
+   EXTRA SMALL MOBILE FIXES (<= 420px)
+   ============================================ */
+
+@media (max-width: 420px) {
+  body {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  p {
+    font-size: 13px;
+  }
+
+  .product-card,
+  .bw-product-card {
+    padding: 10px;
+  }
+
+  button,
+  .btn,
+  .bw-btn,
+  .bw-product-card .cart-btn,
+  button[type='submit'] {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 20px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .btn-group button,
+  .btn-group .btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .product-card button,
+  .bw-product-card button,
+  .bw-product-card .cart-btn {
+    font-size: 13px;
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  .footer {
+    padding: 16px;
+    font-size: 13px;
+    padding-bottom: 92px;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .footer * {
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-column.newsletter .subscribe-form,
+  .subscribe-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .footer-column.newsletter .subscribe-form input,
+  .subscribe-form input,
+  .newsletter input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-primary);
+  }
+
+  .footer-column.newsletter .subscribe-form button,
+  .subscribe-form button,
+  .newsletter button {
+    width: 128px;
+    min-width: 128px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 767.98px) {
+    .footer-column.newsletter .subscribe-form,
+    .subscribe-form {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-column.newsletter .subscribe-form input,
+    .subscribe-form input,
+    .newsletter input,
+    .footer-column.newsletter .subscribe-form button,
+    .subscribe-form button,
+    .newsletter button {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}
